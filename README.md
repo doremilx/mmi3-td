@@ -37,3 +37,7 @@ Etape 3
 
 Etape 4
 - le scheduler fait appel au fichier jobs sync_all_movies 
+
+
+Etape 5
+- Ajout du fichier /commands/movies_sync.ts pour les commandes qui permettent notamment de mettre à jour un film avec son id, réponse personnalisé dans le terminal en fonction du statut de l'id
