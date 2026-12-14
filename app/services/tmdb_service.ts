@@ -18,6 +18,11 @@ export interface TmdbMovie {
   original_language: string
 }
 
+export interface TmdbMoviePage {
+  results: TmdbMovie[]
+  total_pages: number
+}
+
 export class TmdbService {
   #client: KyInstance
 
@@ -40,6 +45,17 @@ export class TmdbService {
       .json<{ results: TmdbMovie[] }>()
 
     return response.results
+  }
+
+  /**
+   * Récupère une page des prochaines sorties en France.
+   */
+  async upcoming(page: number = 1): Promise<TmdbMoviePage> {
+    return this.#client
+      .get('movie/upcoming', {
+        searchParams: { page, region: 'FR', language: 'fr-FR' },
+      })
+      .json<TmdbMoviePage>()
   }
 
   /**
