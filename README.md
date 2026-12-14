@@ -16,3 +16,6 @@ Etape 1
     
     À retenir : les planifications sont définies au démarrage du serveur ; le worker prend en charge les jobs lorsqu’ils doivent être exécutés.
     
+ tmdb_service.ts = méthode qui récupère le détail d’un film sur TMDB.
+ movie_sync_service.ts = service qui convertit les données TMDB, compare les anciennes et nouvelles valeurs, puis n’enregistre le film que si quelque chose a changé.
+ movie_seeder.ts = le seeder réutilise maintenant la même conversion au lieu de la recopier.
