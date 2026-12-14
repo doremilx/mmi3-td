@@ -36,4 +36,4 @@ Etape 3
 
 
 Etape 4
-  le scheduler fait appel au fichier jobs sync_all_movies 
+- le scheduler fait appel au fichier jobs sync_all_movies 
