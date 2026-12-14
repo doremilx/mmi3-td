@@ -33,3 +33,7 @@ Etape 3
 
   Pourquoi un job par film plutôt qu'un seul job qui boucle sur tout le catalogue ?
     - C'est une question de performance, cela ne sert à rien de boucler sur tout le catalogue si tous les films n'ont pas besoin de mise à jour, parfois c'est uniquement 1 ou 2 films qui ont besoin d'une mise à jour, donc faire des mises à jour des films qui n'ont pas besoin de mise à jour ne vas juste rajouter du ralentissement
+
+
+Etape 4
+le scheduler fait appel au fichier jobs sync_all_movies 
