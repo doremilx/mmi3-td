@@ -41,3 +41,14 @@ Etape 4
 
 Etape 5
 - Ajout du fichier /commands/movies_sync.ts pour les commandes qui permettent notamment de mettre à jour un film avec son id, réponse personnalisé dans le terminal en fonction du statut de l'id
+
+
+
+Etape 6
+- tmdb_service.ts récupère les prochaines sorties en région française.
+- movie_upcoming_service.ts lit au plus cinq pages, retire les doublons, garde les films sortant aujourd’hui ou plus tard selon Europe/Paris, puis compte les ajouts et mises à jour. Il réutilise la conversion TMDB existante et s’appuie sur l’identifiant unique TMDB en base pour éviter les doublons.
+- Le seeder appelle ce même service dans movie_seeder.ts.
+- Le job sync_upcoming_movies.ts utilise la file tmdb, et scheduler.ts le planifie à 2 h, avant la synchronisation de 3 h.
+- La commande est movies_upcoming.ts.
+
+- j'ai programmé le SyncUpcomingMovies à 2h du matin afin qu'il soit également pris en compte dans le sync de 3h du matin (SyncAllMovies), cela permet une sorte de double vérification 
