@@ -1,0 +1,18 @@
+Etape 1
+
+  Quels processus tournent ? Qui gère la planification ?
+    Il y a principalement deux processus à laisser tourner :
+    
+    Le serveur web (npm run dev) reçoit les requêtes. Au démarrage, il charge start/scheduler.ts et y enregistre les planifications dans la base.
+    Le worker (node ace queue:work --queue=tmdb) surveille la file : quand une planification arrive à échéance, il met le job en file puis l’exécute.
+    Le worker est donc indispensable : si le serveur est lancé sans worker, les jobs en attente ne seront pas traités. Il n’y a pas besoin de lancer un troisième programme juste pour le planificateur.
+    
+  
+  
+  Pourquoi une file plutôt qu’une boucle lancée par le cron du système ?
+    La file découpe le travail en jobs indépendants, que le worker peut suivre et retenter individuellement en cas d’échec. Par exemple, si la mise à jour d’un film échoue, elle peut être retentée sans recommencer toute la         mise à jour du catalogue. Les jobs sont stockés en base, et un worker les traite en arrière-plan, sans bloquer une requête HTTP.
+    
+    Avec une boucle lancée par un cron système, le traitement du catalogue serait un seul bloc : une erreur au milieu peut compliquer la reprise, et le comportement dépendrait aussi de la configuration du système. Ici, le           sujet impose @adonisjs/queue et sa planification plutôt qu’un cron externe.
+    
+    À retenir : les planifications sont définies au démarrage du serveur ; le worker prend en charge les jobs lorsqu’ils doivent être exécutés.
+    
