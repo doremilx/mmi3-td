@@ -15,7 +15,12 @@ Etape 1
     Avec une boucle lancée par un cron système, le traitement du catalogue serait un seul bloc : une erreur au milieu peut compliquer la reprise, et le comportement dépendrait aussi de la configuration du système. Ici, le           sujet impose @adonisjs/queue et sa planification plutôt qu’un cron externe.
     
     À retenir : les planifications sont définies au démarrage du serveur ; le worker prend en charge les jobs lorsqu’ils doivent être exécutés.
-    
- tmdb_service.ts = méthode qui récupère le détail d’un film sur TMDB.
- movie_sync_service.ts = service qui convertit les données TMDB, compare les anciennes et nouvelles valeurs, puis n’enregistre le film que si quelque chose a changé.
- movie_seeder.ts = le seeder réutilise maintenant la même conversion au lieu de la recopier.
+Etape 2    
+ - tmdb_service.ts = méthode qui récupère le détail d’un film sur TMDB.
+
+ - movie_sync_service.ts = service qui convertit les données TMDB, compare les anciennes et nouvelles valeurs, puis n’enregistre le film que si quelque chose a changé.
+ - movie_seeder.ts = le seeder réutilise maintenant la même conversion au lieu de la recopier.
+
+Etape 3
+- sync_movie.ts charge un film par son identifiant local et appelle le service de l’étape 2. Il envoie les jobs dans tmdb, retente les erreurs ordinaires avec un délai exponentiel, et journalise une 404 sans la relancer. Si le film a été supprimé de la base, le job s’arrête normalement.
+- sync_all_movies.ts récupère les identifiants du catalogue et met en file un job individuel par film.
