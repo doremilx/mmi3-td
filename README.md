@@ -69,3 +69,7 @@ Etape 8
 Etape 9
 - Mise en place de jobs pour gérer les envois de mails aux utilisateurs qui suivent un film qui sort le jour en question
 - Mis en place de l'envoi dans le scheduler à 8h du matin afin de prendre en compte les éventuelles mises à jour de film de TMDB à 3h.
+
+
+Etape 10:
+- Création de la commande node ace notify:movie-releases cependant j'ai essayé de tester mais je ne recois toujours pas les mails pour les films qui sortent aujourd'hui notamment Avengers Doomsday, je soupconne l'envoie programmé à 8h qui bloque, à vérifier.
