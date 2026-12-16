@@ -52,3 +52,12 @@ Etape 6
 - La commande est movies_upcoming.ts.
 
 - j'ai programmé le SyncUpcomingMovies à 2h du matin afin qu'il soit également pris en compte dans le sync de 3h du matin (SyncAllMovies), cela permet une sorte de double vérification 
+
+
+
+
+Etape 8
+
+- Pour gérer le système de suivi de films qui comptent prochainement sortir, j'ai commencé par créer une table qui gerera l'utilisateur et l'id du film en question pour les relier entre eux.
+- Pour pour tout ce qui concerne vérification de l'authentification, si l'utilisateur suit deja ou non un film, tout se passe directement dans le controlleur.
+- Pour gérer le mail de confirmation de suivis de film, cela se passe avec MailDev avec notamment la commanded npx maildev dans un terminal et l'acces au localhost:1080
