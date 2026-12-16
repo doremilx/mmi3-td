@@ -1,8 +1,7 @@
 import { Job, exponentialBackoff } from '@adonisjs/queue'
 import type { JobOptions } from '@adonisjs/queue/types'
 import logger from '@adonisjs/core/services/logger'
-import { DateTime } from 'luxon'
-import MovieFollow from '#models/movie_follow'
+import MovieReleaseNotificationService from '#services/movie_release_notification_service'
 import SendMovieReleaseAlert from '#jobs/send_movie_release_alert'
 
 export default class NotifyMovieReleases extends Job<Record<string, never>> {
@@ -15,17 +14,7 @@ export default class NotifyMovieReleases extends Job<Record<string, never>> {
   }
 
   async execute() {
-    const today = DateTime.now().setZone('Europe/Paris').toISODate()
-    if (!today) {
-      throw new Error('Impossible de déterminer la date du jour à Paris')
-    }
-
-    const follows = await MovieFollow.query()
-      .select('movie_follows.id')
-      .join('movies', 'movies.id', 'movie_follows.movie_id')
-      .where('movie_follows.alert_sent', false)
-      .whereNotNull('movies.release_date')
-      .where('movies.release_date', '<=', today)
+    const follows = await new MovieReleaseNotificationService().findPendingFollows()
 
     let queuedCount = 0
 
