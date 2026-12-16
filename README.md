@@ -35,8 +35,10 @@ Etape 3
     - C'est une question de performance, cela ne sert à rien de boucler sur tout le catalogue si tous les films n'ont pas besoin de mise à jour, parfois c'est uniquement 1 ou 2 films qui ont besoin d'une mise à jour, donc faire des mises à jour des films qui n'ont pas besoin de mise à jour ne vas juste rajouter du ralentissement
 
 
+
 Etape 4
 - le scheduler fait appel au fichier jobs sync_all_movies 
+
 
 
 Etape 5
@@ -61,3 +63,9 @@ Etape 8
 - Pour gérer le système de suivi de films qui comptent prochainement sortir, j'ai commencé par créer une table qui gerera l'utilisateur et l'id du film en question pour les relier entre eux.
 - Pour pour tout ce qui concerne vérification de l'authentification, si l'utilisateur suit deja ou non un film, tout se passe directement dans le controlleur.
 - Pour gérer le mail de confirmation de suivis de film, cela se passe avec MailDev avec notamment la commanded npx maildev dans un terminal et l'acces au localhost:1080
+
+
+
+Etape 9
+- Mise en place de jobs pour gérer les envois de mails aux utilisateurs qui suivent un film qui sort le jour en question
+- Mis en place de l'envoi dans le scheduler à 8h du matin afin de prendre en compte les éventuelles mises à jour de film de TMDB à 3h.
